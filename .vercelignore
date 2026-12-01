@@ -1,0 +1,16 @@
+# Internal agent & orchestration artifacts
+.agents/
+PROJECT.md
+TEST_INFRA.md
+TEST_READY.md
+
+# Tests & test reports (not needed for production static build)
+tests/
+playwright-report/
+test-results/
+blob-report/
+coverage/
+
+# OS & local overrides
+.DS_Store
+*.local

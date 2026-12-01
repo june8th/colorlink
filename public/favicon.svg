@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131b2e" />
+      <stop offset="100%" stop-color="#070a11" />
+    </linearGradient>
+    <linearGradient id="gold" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5e1a4" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#8c6a14" />
+    </linearGradient>
+    <linearGradient id="linkGlow" x1="16" y1="18" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="55%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#e9c76b" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Obsidian plate with brushed gold frame -->
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg)" stroke="url(#gold)" stroke-width="2.5" />
+
+  <!-- Subtle tactical grid lines -->
+  <path
+    d="M22 10V54M42 10V54M10 22H54M10 42H54"
+    stroke="#d4af37"
+    stroke-opacity="0.14"
+    stroke-width="1.2"
+  />
+
+  <!-- Glowing orthogonal Color Link detour path -->
+  <path
+    d="M18 18H44V32H22V46H46"
+    stroke="url(#linkGlow)"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#glow)"
+  />
+
+  <!-- Endpoint node 1 (Cyan neon medallion) -->
+  <circle cx="18" cy="18" r="7.5" fill="#070a11" stroke="#22d3ee" stroke-width="3" />
+  <circle cx="18" cy="18" r="3" fill="#e0f2fe" />
+
+  <!-- Endpoint node 2 (Gold-crimson medallion) -->
+  <circle cx="46" cy="46" r="7.5" fill="#070a11" stroke="#f5e1a4" stroke-width="3" />
+  <circle cx="46" cy="46" r="3" fill="#ef4444" />
+</svg>
