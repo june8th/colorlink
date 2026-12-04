@@ -6,7 +6,7 @@ import {
   Eye,
   EyeOff,
   Loader2,
-  Sparkles,
+  SearchCheck,
   Trophy,
 } from 'lucide-react';
 import type { ProofSubmission } from '../engine';
@@ -102,25 +102,25 @@ export function RoundResultModal() {
   }
 
   return (
-    <div className="fixed inset-x-0 bottom-0 top-14 z-40 flex items-center justify-center bg-obsidian-950/82 p-3 backdrop-blur-sm">
+    <div className="fixed inset-x-0 bottom-0 top-14 z-40 flex items-center justify-center bg-[#161513]/45 p-3 backdrop-blur-xs">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="round-result-title"
         data-testid="round-result-modal"
         data-end-reason={currentRound.endReason ?? ''}
-        className="dp-glass-panel-elevated dp-animate-fade-in dp-scroll w-[calc(100vw-24px)] max-w-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl p-5 sm:p-6"
+        className="dp-paper-modal dp-animate-fade-in dp-scroll w-[calc(100vw-24px)] max-w-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl p-5 sm:p-6"
       >
         {/* Winner Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold-400/50 bg-gold-400/15 text-gold-300 shadow-gold-glow">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-line-subtle bg-paper-200 text-ink-primary">
               <Trophy className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
               <h2
                 id="round-result-title"
-                className="font-display text-xl font-bold text-gold-100 sm:text-2xl"
+                className="text-xl font-bold tracking-tight text-ink-primary sm:text-2xl"
               >
                 {t('result.roundWinner', { player: winnerName })}
               </h2>
@@ -128,17 +128,17 @@ export function RoundResultModal() {
             </div>
           </div>
 
-          <div className="dp-tabular rounded-xl border border-gold-400/35 bg-obsidian-900/90 px-3.5 py-1.5 font-display text-base font-bold text-gold-200">
+          <div className="dp-tabular rounded-xl border border-line-subtle bg-paper-50 px-3.5 py-1.5 font-mono text-base font-bold text-ink-primary">
             {match.scores[0]} : {match.scores[1]}
           </div>
         </div>
 
-        <div className="dp-gold-divider my-4" />
+        <div className="dp-hairline my-4" />
 
         {/* Replay & Solution Review */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_220px] sm:items-start">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-[minmax(0,1fr)_224px] sm:items-start">
           {/* Embedded Read-Only Replay Board (NEVER reuses board-grid or cell-*) */}
-          <div className="flex flex-col items-center gap-2">
+          <div className="flex flex-col items-center gap-2.5">
             {currentReplayFrame && (
               <BoardMiniPreview
                 cells={currentReplayFrame.boardSnapshot}
@@ -161,10 +161,10 @@ export function RoundResultModal() {
 
           {/* Replay Controls & Solver Reveal */}
           <div className="flex flex-col gap-3">
-            <div className="rounded-xl border border-obsidian-700/80 bg-obsidian-900/75 p-3">
-              <div className="flex items-center justify-between text-xs font-semibold text-gold-200">
+            <div className="rounded-xl border border-line-subtle bg-paper-50 p-3.5">
+              <div className="flex items-center justify-between text-xs font-semibold text-ink-primary">
                 <span>{t('replay.title')}</span>
-                <span className="dp-tabular font-mono text-[11px] text-ink-secondary">
+                <span className="dp-tabular font-mono text-[11px] text-ink-muted">
                   {t('replay.stepLabel', { step: replayIndex, total: maxStep })}
                 </span>
               </div>
@@ -189,7 +189,7 @@ export function RoundResultModal() {
                     soundEngine.playUiClick();
                     stepReplay(-1);
                   }}
-                  className="dp-btn-ghost inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+                  className="dp-btn-secondary inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{t('replay.prev')}</span>
@@ -203,7 +203,7 @@ export function RoundResultModal() {
                     soundEngine.playUiClick();
                     stepReplay(1);
                   }}
-                  className="dp-btn-ghost inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold"
+                  className="dp-btn-secondary inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium"
                 >
                   <span>{t('replay.next')}</span>
                   <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -212,7 +212,7 @@ export function RoundResultModal() {
             </div>
 
             {/* Post-Round Solution Analysis */}
-            <div className="flex flex-col gap-2 rounded-xl border border-obsidian-700/80 bg-obsidian-900/75 p-3">
+            <div className="flex flex-col gap-2 rounded-xl border border-line-subtle bg-paper-50 p-3.5">
               <button
                 type="button"
                 data-testid="analyze-solution-btn"
@@ -225,12 +225,12 @@ export function RoundResultModal() {
                   }
                   requestSolutionAnalysis();
                 }}
-                className="dp-btn-ghost inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-neon-cyan"
+                className="dp-btn-secondary inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-ink-primary"
               >
                 {solutionAnalysis.status === 'analyzing' ? (
                   <Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" aria-hidden="true" />
                 ) : (
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <SearchCheck className="h-3.5 w-3.5 text-ink-secondary" aria-hidden="true" />
                 )}
                 <span>{t('replay.analyzeSolution')}</span>
               </button>
@@ -240,14 +240,14 @@ export function RoundResultModal() {
                 data-status={solutionAnalysis.status}
                 className={`min-h-[1.25rem] rounded-lg px-2 py-1 text-center text-[11px] font-semibold ${
                   solutionAnalysis.status === 'solved'
-                    ? 'bg-emerald-500/15 text-emerald-400'
+                    ? 'bg-emerald-50 text-emerald-700'
                     : solutionAnalysis.status === 'impossible'
-                      ? 'bg-crimson-950/75 text-crimson-300'
+                      ? 'bg-crimson-50 text-crimson-700'
                       : solutionAnalysis.status === 'analyzing'
-                        ? 'bg-neon-cyan/10 text-neon-cyan'
+                        ? 'bg-cobalt-50 text-cobalt-700'
                         : solutionAnalysis.status === 'timeout' ||
                             solutionAnalysis.status === 'error'
-                          ? 'bg-amber-400/15 text-amber-400'
+                          ? 'bg-amber-50 text-amber-700'
                           : 'text-ink-muted'
                 }`}
               >
@@ -262,7 +262,7 @@ export function RoundResultModal() {
                     soundEngine.playUiClick();
                     setShowSolutionOverlay((prev) => !prev);
                   }}
-                  className="dp-btn-ghost inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-gold-200"
+                  className="dp-btn-quiet inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-ink-secondary hover:text-ink-primary"
                 >
                   {showSolutionOverlay ? (
                     <>
@@ -282,7 +282,7 @@ export function RoundResultModal() {
         </div>
 
         {/* Footer CTA */}
-        <div className="mt-5 flex justify-end border-t border-gold-400/20 pt-4">
+        <div className="mt-5 flex justify-end border-t border-line-subtle pt-4">
           <button
             type="button"
             data-testid="next-round-btn"
@@ -290,7 +290,7 @@ export function RoundResultModal() {
               soundEngine.playUiClick();
               advanceRound();
             }}
-            className="dp-btn-gold inline-flex cursor-pointer items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold"
+            className="dp-btn-primary inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl px-6 text-sm"
           >
             <span>
               {isMatchOver ? t('result.viewMatchResult') : t('result.nextRound')}

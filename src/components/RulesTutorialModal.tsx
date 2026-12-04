@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import {
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Infinity as InfinityIcon,
   PencilLine,
   ShieldAlert,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { FIXED_COLORS, POOL_COLORS, getPieceColorMeta } from '../engine';
@@ -23,15 +23,19 @@ function StepVisual({ step }: { step: number }) {
 
   if (step === 1) {
     return (
-      <div className="flex flex-col gap-3 rounded-xl border border-gold-400/25 bg-obsidian-950/85 p-4">
+      <div className="flex flex-col gap-3 rounded-xl border border-board-line bg-board-frame p-4">
         <div className="flex flex-wrap justify-center gap-1.5">
           {POOL_COLORS.map((color) => {
             const meta = getPieceColorMeta(color);
             return (
               <span
                 key={color}
-                className="flex h-7 w-7 items-center justify-center rounded-full font-mono text-xs font-extrabold shadow-sm"
-                style={{ backgroundColor: meta.hex, color: meta.textHex }}
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-white/35 font-mono text-xs font-extrabold shadow-xs"
+                style={{
+                  backgroundColor: meta.hex,
+                  color: meta.textHex,
+                  boxShadow: `0 0 8px ${meta.glowHex}66`,
+                }}
               >
                 {color}
               </span>
@@ -44,14 +48,14 @@ function StepVisual({ step }: { step: number }) {
             return (
               <span
                 key={color}
-                className="flex h-7 w-7 items-center justify-center rounded-md border border-gold-300 font-mono text-xs font-extrabold"
+                className="flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C67A] font-mono text-xs font-extrabold"
                 style={{ backgroundColor: meta.hex, color: meta.textHex }}
               >
                 {color}
               </span>
             );
           })}
-          <span className="font-mono text-[11px] text-gold-300">
+          <span className="font-mono text-[11px] text-[#d6d3cb]">
             14 × 2 = 28 + X / Y / Z
           </span>
         </div>
@@ -64,13 +68,13 @@ function StepVisual({ step }: { step: number }) {
     const bMeta = getPieceColorMeta('B');
     const dMeta = getPieceColorMeta('D');
     return (
-      <div className="grid grid-cols-2 gap-3 rounded-xl border border-gold-400/25 bg-obsidian-950/85 p-4 text-center">
-        <div className="flex flex-col items-center gap-2 rounded-lg border border-obsidian-700/80 bg-obsidian-900/75 p-3">
-          <span className="font-mono text-[11px] font-bold text-gold-300">
+      <div className="grid grid-cols-2 gap-3 rounded-xl border border-line-subtle bg-paper-200/75 p-4 text-center">
+        <div className="flex flex-col items-center gap-2 rounded-lg border border-line-subtle bg-paper-50 p-3">
+          <span className="font-mono text-[11px] font-semibold text-ink-primary">
             {locale === 'ko' ? '1턴' : 'TURN 1'}
           </span>
           <span
-            className="flex h-9 w-9 items-center justify-center rounded-full font-mono text-sm font-extrabold"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-black/15 font-mono text-sm font-extrabold"
             style={{ backgroundColor: aMeta.hex, color: aMeta.textHex }}
           >
             A
@@ -80,20 +84,20 @@ function StepVisual({ step }: { step: number }) {
           </span>
         </div>
 
-        <div className="flex flex-col items-center gap-2 rounded-lg border border-obsidian-700/80 bg-obsidian-900/75 p-3">
-          <span className="font-mono text-[11px] font-bold text-neon-cyan">
+        <div className="flex flex-col items-center gap-2 rounded-lg border border-line-subtle bg-paper-50 p-3">
+          <span className="font-mono text-[11px] font-semibold text-cobalt-700">
             {locale === 'ko' ? '2턴 이후' : 'TURN 2+'}
           </span>
           <div className="flex items-center gap-2">
             <span
-              className="flex h-9 w-9 items-center justify-center rounded-full font-mono text-sm font-extrabold"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-black/15 font-mono text-sm font-extrabold"
               style={{ backgroundColor: bMeta.hex, color: bMeta.textHex }}
             >
               B
             </span>
-            <span className="font-mono text-xs font-bold text-gold-300">≠</span>
+            <span className="font-mono text-xs font-bold text-ink-muted">≠</span>
             <span
-              className="flex h-9 w-9 items-center justify-center rounded-full font-mono text-sm font-extrabold"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-black/15 font-mono text-sm font-extrabold"
               style={{ backgroundColor: dMeta.hex, color: dMeta.textHex }}
             >
               D
@@ -120,20 +124,20 @@ function StepVisual({ step }: { step: number }) {
     ];
 
     return (
-      <div className="flex flex-col items-center gap-2.5 rounded-xl border border-emerald-500/35 bg-obsidian-950/90 p-4">
+      <div className="flex flex-col items-center gap-3 rounded-xl border border-line-subtle bg-paper-200/75 p-4">
         <div
           data-testid="tutorial-demo-grid"
-          className="relative grid w-52 grid-cols-3 grid-rows-2 overflow-hidden rounded-xl border border-gold-400/35 bg-obsidian-900"
+          className="relative grid w-52 grid-cols-3 grid-rows-2 overflow-hidden rounded-xl border-4 border-board-frame bg-board-bg shadow-md"
           style={{ aspectRatio: '3 / 2' }}
         >
           {numberedCells.map((cell) => (
             <div
               key={`${cell.r}-${cell.c}`}
-              className="relative flex items-center justify-center border border-obsidian-700/70"
+              className="relative flex items-center justify-center border border-board-line bg-board-cell"
             >
               {cell.isPiece ? (
                 <span
-                  className="relative z-20 flex h-9 w-9 items-center justify-center rounded-full font-mono text-sm font-extrabold shadow-md"
+                  className="relative z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/45 font-mono text-sm font-extrabold shadow-md"
                   style={{
                     backgroundColor: aMeta.hex,
                     color: aMeta.textHex,
@@ -143,12 +147,12 @@ function StepVisual({ step }: { step: number }) {
                   A
                 </span>
               ) : (
-                <span className="relative z-20 rounded-full bg-obsidian-950/90 px-1.5 py-0.5 font-mono text-[10px] font-bold text-gold-200">
+                <span className="relative z-20 rounded-full bg-board-bg/95 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
                   {cell.n}
                 </span>
               )}
               {cell.isPiece && (
-                <span className="absolute right-1 bottom-0.5 z-30 font-mono text-[9px] font-bold text-emerald-400">
+                <span className="absolute right-1 bottom-0.5 z-30 font-mono text-[9px] font-bold text-[#34d399]">
                   {cell.n}
                 </span>
               )}
@@ -165,23 +169,23 @@ function StepVisual({ step }: { step: number }) {
               points="50,50 150,50 250,50 250,150 150,150 50,150"
               fill="none"
               stroke={aMeta.glowHex}
-              strokeWidth={24}
+              strokeWidth={28}
               strokeLinecap="round"
               strokeLinejoin="round"
-              opacity={0.45}
+              opacity={0.55}
             />
             <polyline
               points="50,50 150,50 250,50 250,150 150,150 50,150"
               fill="none"
               stroke={aMeta.hex}
-              strokeWidth={10}
+              strokeWidth={12}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
           </svg>
         </div>
 
-        <p className="text-center text-xs font-medium leading-snug text-emerald-400">
+        <p className="text-center text-xs font-medium leading-snug text-emerald-700">
           {t('rules.step3.exampleCaption')}
         </p>
       </div>
@@ -190,14 +194,14 @@ function StepVisual({ step }: { step: number }) {
 
   if (step === 4) {
     return (
-      <div className="flex flex-wrap items-center justify-center gap-3 rounded-xl border border-crimson-500/35 bg-obsidian-950/85 p-4 text-xs">
-        <div className="flex items-center gap-1.5 rounded-lg border border-crimson-500/50 bg-crimson-950/80 px-3 py-2 font-bold text-crimson-300">
-          <ShieldAlert className="h-4 w-4 text-crimson-400" aria-hidden="true" />
+      <div className="flex flex-wrap items-center justify-center gap-3 rounded-xl border border-line-subtle bg-paper-200/75 p-4 text-xs">
+        <div className="flex items-center gap-1.5 rounded-lg border border-crimson-200 bg-crimson-50 px-3 py-2 font-semibold text-crimson-700">
+          <ShieldAlert className="h-4 w-4 text-crimson-500" aria-hidden="true" />
           <span>{t('place.declareImpossible')}</span>
         </div>
-        <span className="font-mono text-gold-400">→</span>
-        <div className="flex items-center gap-1.5 rounded-lg border border-gold-400/50 bg-gold-400/15 px-3 py-2 font-bold text-gold-200">
-          <Sparkles className="h-4 w-4 text-gold-300" aria-hidden="true" />
+        <span className="font-mono text-ink-muted">→</span>
+        <div className="flex items-center gap-1.5 rounded-lg border border-line-strong bg-paper-50 px-3 py-2 font-semibold text-ink-primary">
+          <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
           <span>{t('proof.bannerTitle')}</span>
         </div>
       </div>
@@ -205,13 +209,13 @@ function StepVisual({ step }: { step: number }) {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-3 rounded-xl border border-gold-400/25 bg-obsidian-950/85 p-4 text-xs">
-      <div className="flex items-center gap-2 rounded-lg border border-neon-cyan/40 bg-neon-cyan/10 px-3 py-2.5 text-neon-cyan">
+    <div className="grid grid-cols-2 gap-3 rounded-xl border border-line-subtle bg-paper-200/75 p-4 text-xs">
+      <div className="flex items-center gap-2 rounded-lg border border-cobalt-200 bg-cobalt-50 px-3 py-2.5 text-cobalt-700">
         <PencilLine className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span className="font-semibold">{t('place.scratchpadToggle')}</span>
       </div>
-      <div className="flex items-center gap-2 rounded-lg border border-gold-400/40 bg-gold-400/10 px-3 py-2.5 text-gold-200">
-        <InfinityIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <div className="flex items-center gap-2 rounded-lg border border-line-strong bg-paper-50 px-3 py-2.5 text-ink-primary">
+        <InfinityIcon className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
         <span className="font-semibold">{t('hud.timerUnlimited')}</span>
       </div>
     </div>
@@ -252,7 +256,7 @@ export function RulesTutorialModal({ onClose }: RulesTutorialModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian-950/82 p-3 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/45 p-3 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
@@ -262,17 +266,17 @@ export function RulesTutorialModal({ onClose }: RulesTutorialModalProps) {
         data-testid="rules-modal"
         data-step={String(step)}
         onClick={(e) => e.stopPropagation()}
-        className="dp-glass-panel-elevated dp-animate-fade-in dp-scroll w-[calc(100vw-24px)] max-w-xl max-h-[90dvh] overflow-y-auto rounded-2xl p-5 sm:p-6"
+        className="dp-paper-modal dp-animate-fade-in dp-scroll w-[calc(100vw-24px)] max-w-xl max-h-[90dvh] overflow-y-auto rounded-2xl p-5 sm:p-6"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="font-mono text-[11px] font-semibold tracking-wider text-gold-400 uppercase">
+            <p className="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
               {t('rules.stepIndicator', { step, total: TOTAL_STEPS })}
             </p>
             <h2
               id="rules-modal-title"
-              className="mt-1 font-display text-xl font-bold text-gold-100 sm:text-2xl"
+              className="mt-1 text-xl font-bold tracking-tight text-ink-primary sm:text-2xl"
             >
               {t('rules.modalTitle')}
             </h2>
@@ -286,13 +290,13 @@ export function RulesTutorialModal({ onClose }: RulesTutorialModalProps) {
               soundEngine.playUiClick();
               onClose();
             }}
-            className="dp-btn-ghost flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl text-ink-secondary hover:text-gold-100"
+            className="dp-btn-quiet flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl text-ink-secondary hover:text-ink-primary"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Step Progress Dots */}
+        {/* Step Progress Bars */}
         <div className="mt-4 flex items-center gap-1.5">
           {Array.from({ length: TOTAL_STEPS }, (_, idx) => {
             const n = idx + 1;
@@ -309,12 +313,12 @@ export function RulesTutorialModal({ onClose }: RulesTutorialModalProps) {
                   soundEngine.playUiClick();
                   setStep(n);
                 }}
-                className={`h-2 flex-1 cursor-pointer rounded-full transition-all ${
+                className={`h-1.5 flex-1 cursor-pointer rounded-full transition-all ${
                   active
-                    ? 'bg-gold-400 shadow-gold-glow'
+                    ? 'bg-ink-primary'
                     : n < step
-                      ? 'bg-gold-400/45'
-                      : 'bg-obsidian-700'
+                      ? 'bg-ink-secondary/45'
+                      : 'bg-paper-400'
                 }`}
               />
             );
@@ -323,7 +327,7 @@ export function RulesTutorialModal({ onClose }: RulesTutorialModalProps) {
 
         {/* Step Content */}
         <div className="mt-5 flex flex-col gap-4">
-          <h3 className="text-base font-bold text-gold-200 sm:text-lg">
+          <h3 className="text-base font-bold text-ink-primary sm:text-lg">
             {t(titleKey)}
           </h3>
 
@@ -335,13 +339,13 @@ export function RulesTutorialModal({ onClose }: RulesTutorialModalProps) {
         </div>
 
         {/* Footer Navigation */}
-        <div className="mt-6 flex items-center justify-between gap-2 border-t border-gold-400/20 pt-4">
+        <div className="mt-6 flex items-center justify-between gap-2 border-t border-line-subtle pt-4">
           <button
             type="button"
             data-testid="rules-prev-btn"
             disabled={step <= 1}
             onClick={handlePrev}
-            className="dp-btn-ghost inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold"
+            className="dp-btn-secondary inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl px-4 text-sm font-medium"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             <span>{t('common.prev')}</span>
@@ -356,7 +360,7 @@ export function RulesTutorialModal({ onClose }: RulesTutorialModalProps) {
             data-testid="rules-next-btn"
             disabled={step >= TOTAL_STEPS}
             onClick={handleNext}
-            className="dp-btn-gold inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold"
+            className="dp-btn-primary inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl px-4 text-sm"
           >
             <span>{t('common.next')}</span>
             <ChevronRight className="h-4 w-4" aria-hidden="true" />

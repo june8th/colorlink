@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, Crown, Loader2, Shield } from 'lucide-react';
+import { ArrowRight, Clock, Loader2, Shield } from 'lucide-react';
 import { getBoardPresetById } from '../engine';
 import { useI18n, type TranslationKey } from '../i18n';
 import { useGame } from '../state';
@@ -29,28 +29,25 @@ export function OrderChoiceModal() {
   };
 
   return (
-    <div className="fixed inset-x-0 bottom-0 top-14 z-40 flex items-center justify-center bg-obsidian-950/80 p-3 backdrop-blur-sm">
+    <div className="fixed inset-x-0 bottom-0 top-14 z-40 flex items-center justify-center bg-[#161513]/45 p-3 backdrop-blur-xs">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="order-choice-title"
         data-testid="order-choice-modal"
-        className="dp-glass-panel-elevated dp-animate-fade-in w-[calc(100vw-24px)] max-w-lg max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl p-6"
+        className="dp-paper-modal dp-animate-fade-in w-[calc(100vw-24px)] max-w-lg max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl p-6"
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-gold-400/35 bg-gold-400/15 px-2.5 py-1 font-mono text-xs font-bold text-gold-200">
-            <Crown className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />
-            <span>
-              {t('hud.roundOf', {
-                round: match.roundNumber,
-                max: match.maxRounds,
-              })}
-            </span>
+          <span className="inline-flex items-center rounded-lg border border-line-subtle bg-paper-200 px-2.5 py-1 font-mono text-xs font-semibold text-ink-primary">
+            {t('hud.roundOf', {
+              round: match.roundNumber,
+              max: match.maxRounds,
+            })}
           </span>
 
           {match.settings.timerPreset !== 'unlimited' && (
-            <span className="dp-tabular inline-flex items-center gap-1.5 rounded-lg border border-neon-cyan/40 bg-obsidian-900/90 px-2.5 py-1 font-mono text-xs font-bold text-neon-cyan">
-              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="dp-tabular inline-flex items-center gap-1.5 rounded-lg border border-line-subtle bg-paper-50 px-2.5 py-1 font-mono text-xs font-semibold text-ink-primary">
+              <Clock className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
               <span>{formatCountdownMs(remainingMs)}</span>
             </span>
           )}
@@ -58,7 +55,7 @@ export function OrderChoiceModal() {
 
         <h2
           id="order-choice-title"
-          className="mt-4 font-display text-2xl font-bold text-gold-100"
+          className="mt-4 text-2xl font-bold tracking-tight text-ink-primary"
         >
           {t('order.choiceTitle')}
         </h2>
@@ -68,18 +65,18 @@ export function OrderChoiceModal() {
         </p>
 
         {nextPreset && (
-          <div className="mt-3 inline-flex items-center gap-2 rounded-lg border border-obsidian-700/80 bg-obsidian-900/80 px-3 py-1.5 font-mono text-xs text-gold-200">
-            <span>{t(boardNameKey)}</span>
+          <div className="mt-3 inline-flex items-center gap-2 rounded-lg border border-line-subtle bg-paper-50 px-3 py-1.5 font-mono text-xs text-ink-primary">
+            <span className="font-semibold">{t(boardNameKey)}</span>
             <span className="text-ink-muted">
               ({nextPreset.width}×{nextPreset.height})
             </span>
           </div>
         )}
 
-        <div className="dp-gold-divider my-5" />
+        <div className="dp-hairline my-5" />
 
         {isAiChooser ? (
-          <div className="flex items-center justify-center gap-3 rounded-xl border border-neon-cyan/40 bg-obsidian-900/85 px-4 py-5 text-sm font-semibold text-neon-cyan">
+          <div className="flex items-center justify-center gap-3 rounded-xl border border-cobalt-200 bg-cobalt-50 px-4 py-5 text-sm font-semibold text-cobalt-700">
             <Loader2 className="h-5 w-5 motion-safe:animate-spin" aria-hidden="true" />
             <span>{t('hud.aiThinking')}</span>
           </div>
@@ -89,16 +86,16 @@ export function OrderChoiceModal() {
               type="button"
               data-testid="choose-first-btn"
               onClick={() => handleChoose('first')}
-              className="group flex cursor-pointer flex-col gap-2 rounded-xl border border-gold-400/50 bg-gold-400/10 p-4 text-left transition-all hover:border-gold-300 hover:bg-gold-400/20 hover:shadow-gold-glow"
+              className="group flex cursor-pointer flex-col gap-2 rounded-xl border border-ink-primary bg-ink-primary p-4 text-left text-paper-50 transition-colors hover:bg-[#2d2b27]"
             >
-              <span className="flex items-center justify-between text-base font-bold text-gold-100">
+              <span className="flex items-center justify-between text-base font-bold">
                 <span>{t('order.chooseFirst')}</span>
                 <ArrowRight
-                  className="h-4 w-4 text-gold-300 transition-transform group-hover:translate-x-0.5"
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </span>
-              <span className="text-xs leading-relaxed text-ink-secondary">
+              <span className="text-xs leading-relaxed text-paper-300">
                 {t('order.chooseFirstDesc')}
               </span>
             </button>
@@ -107,12 +104,12 @@ export function OrderChoiceModal() {
               type="button"
               data-testid="choose-second-btn"
               onClick={() => handleChoose('second')}
-              className="group flex cursor-pointer flex-col gap-2 rounded-xl border border-neon-cyan/45 bg-neon-cyan/10 p-4 text-left transition-all hover:border-neon-cyan hover:bg-neon-cyan/20 hover:shadow-neon-glow"
+              className="group flex cursor-pointer flex-col gap-2 rounded-xl border border-line-strong bg-paper-50 p-4 text-left text-ink-primary transition-colors hover:border-ink-primary hover:bg-paper-200/70"
             >
-              <span className="flex items-center justify-between text-base font-bold text-neon-cyan">
+              <span className="flex items-center justify-between text-base font-bold">
                 <span>{t('order.chooseSecond')}</span>
                 <Shield
-                  className="h-4 w-4 text-neon-cyan transition-transform group-hover:scale-105"
+                  className="h-4 w-4 text-ink-secondary transition-transform group-hover:scale-105"
                   aria-hidden="true"
                 />
               </span>

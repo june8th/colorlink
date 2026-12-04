@@ -41,7 +41,7 @@ export function ConfirmDialog({ kind, onAccept, onCancel }: ConfirmDialogProps) 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian-950/80 p-3 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#161513]/45 p-3 backdrop-blur-xs"
       onClick={onCancel}
     >
       <div
@@ -52,14 +52,14 @@ export function ConfirmDialog({ kind, onAccept, onCancel }: ConfirmDialogProps) 
         data-testid="confirm-dialog"
         data-confirm-kind={kind}
         onClick={(e) => e.stopPropagation()}
-        className="dp-glass-panel-elevated dp-animate-fade-in w-[calc(100vw-24px)] max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl p-6"
+        className="dp-paper-modal dp-animate-fade-in w-[calc(100vw-24px)] max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl p-6"
       >
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-3.5">
           <div
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
               isCrimson
-                ? 'border-crimson-500/50 bg-crimson-950/80 text-crimson-400'
-                : 'border-gold-400/50 bg-gold-400/15 text-gold-300'
+                ? 'border-crimson-200 bg-crimson-50 text-crimson-600'
+                : 'border-amber-200 bg-amber-50 text-amber-700'
             }`}
           >
             {isCrimson ? (
@@ -71,7 +71,7 @@ export function ConfirmDialog({ kind, onAccept, onCancel }: ConfirmDialogProps) 
           <div className="min-w-0 flex-1">
             <h2
               id="confirm-dialog-title"
-              className="font-display text-lg font-bold text-gold-100"
+              className="text-lg font-bold tracking-tight text-ink-primary"
             >
               {title}
             </h2>
@@ -84,12 +84,12 @@ export function ConfirmDialog({ kind, onAccept, onCancel }: ConfirmDialogProps) 
           </div>
         </div>
 
-        <div className="mt-6 flex items-center justify-end gap-2.5">
+        <div className="mt-6 flex items-center justify-end gap-2">
           <button
             type="button"
             data-testid="confirm-dialog-cancel"
             onClick={onCancel}
-            className="dp-btn-ghost cursor-pointer rounded-xl px-4 py-2.5 text-sm font-semibold"
+            className="dp-btn-secondary h-10 cursor-pointer rounded-xl px-4 text-sm font-medium"
           >
             {t('common.cancel')}
           </button>
@@ -99,8 +99,8 @@ export function ConfirmDialog({ kind, onAccept, onCancel }: ConfirmDialogProps) 
             data-testid="confirm-dialog-accept"
             onClick={onAccept}
             className={`${
-              isCrimson ? 'dp-btn-crimson' : 'dp-btn-gold'
-            } cursor-pointer rounded-xl px-5 py-2.5 text-sm font-bold`}
+              isCrimson ? 'dp-btn-danger-solid' : 'dp-btn-primary'
+            } h-10 cursor-pointer rounded-xl px-5 text-sm`}
           >
             {t('common.confirm')}
           </button>

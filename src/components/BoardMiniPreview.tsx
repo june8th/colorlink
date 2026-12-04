@@ -100,11 +100,11 @@ export function BoardMiniPreview({
     <div
       data-testid={testId}
       aria-hidden={isThumbnail ? 'true' : undefined}
-      className={`relative overflow-hidden rounded-lg border border-gold-400/25 bg-obsidian-950/90 ${className}`}
+      className={`relative overflow-hidden rounded-lg border border-board-line bg-board-frame shadow-sm ${className}`}
       style={{ aspectRatio: `${width} / ${height}` }}
     >
       <div
-        className={`grid h-full w-full ${isThumbnail ? 'gap-[1px] p-[2px]' : 'gap-[2px] p-1'}`}
+        className={`grid h-full w-full ${isThumbnail ? 'gap-[1px] p-[2px]' : 'gap-[2px] p-1.5'}`}
         style={{
           gridTemplateColumns: `repeat(${width}, minmax(0, 1fr))`,
           gridTemplateRows: `repeat(${height}, minmax(0, 1fr))`,
@@ -129,14 +129,14 @@ export function BoardMiniPreview({
                 className={`relative flex items-center justify-center rounded-[2px] ${
                   isWall
                     ? 'dp-wall-cell border border-transparent'
-                    : 'border border-obsidian-600/75 bg-obsidian-900/95'
-                } ${isHighlighted ? 'ring-2 ring-gold-300' : ''}`}
+                    : 'border border-board-line bg-board-cell'
+                } ${isHighlighted ? 'ring-2 ring-white' : ''}`}
               >
                 {meta && (
                   <span
                     className={`pointer-events-none flex h-[84%] w-[84%] items-center justify-center font-mono font-bold leading-none ${fontSizeClass} ${
-                      isFixed ? 'rounded-sm border border-gold-300/90' : 'rounded-full border border-white/35'
-                    } ${isGhost ? 'border border-dashed border-gold-200 opacity-95' : ''}`}
+                      isFixed ? 'rounded-sm border border-[#E5C67A]' : 'rounded-full border border-white/35'
+                    } ${isGhost ? 'border border-dashed border-white opacity-95' : ''}`}
                     style={{
                       backgroundColor: meta.hex,
                       color: meta.textHex,

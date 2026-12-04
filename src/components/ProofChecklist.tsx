@@ -39,13 +39,13 @@ function getStatusLabelKey(status: ProofPairChecklistItem['status']): Translatio
 function getStatusBadgeClass(status: ProofPairChecklistItem['status']): string {
   switch (status) {
     case 'valid':
-      return 'border-emerald-500/50 bg-emerald-500/15 text-emerald-400';
+      return 'border-emerald-200 bg-emerald-50 text-emerald-700';
     case 'too-short':
-      return 'border-amber-400/50 bg-amber-400/15 text-amber-400';
+      return 'border-amber-200 bg-amber-50 text-amber-700';
     case 'unpaired':
-      return 'border-gold-400/50 bg-gold-400/15 text-gold-300';
+      return 'border-line-strong bg-paper-200 text-ink-primary';
     default:
-      return 'border-crimson-500/40 bg-crimson-950/60 text-crimson-300';
+      return 'border-crimson-200 bg-crimson-50 text-crimson-700';
   }
 }
 
@@ -91,21 +91,21 @@ export function ProofChecklist({
   };
 
   return (
-    <section className="dp-glass-panel flex flex-col gap-3.5 rounded-2xl border-crimson-500/35 p-4">
+    <section className="dp-paper-panel flex flex-col gap-3.5 rounded-2xl p-4 sm:p-5">
       {/* Header */}
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-mono text-xs font-semibold tracking-wider text-crimson-300 uppercase">
+        <h2 className="text-xs font-semibold tracking-wider text-crimson-700 uppercase">
           {t('proof.checklistTitle')}
         </h2>
-        <span className="dp-tabular rounded-lg border border-gold-400/35 bg-obsidian-900/90 px-2.5 py-0.5 font-mono text-xs font-bold text-gold-200">
+        <span className="dp-tabular rounded-lg border border-line-subtle bg-paper-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-ink-primary">
           {validCount} / {proofChecklist.length}
         </span>
       </div>
 
       {/* Hints */}
-      <div className="space-y-1 rounded-xl border border-obsidian-700/75 bg-obsidian-950/70 px-3 py-2 text-[11px] leading-snug text-ink-secondary">
+      <div className="space-y-1 rounded-xl border border-line-subtle bg-paper-200/75 px-3 py-2 text-[11px] leading-snug text-ink-secondary">
         <p>{t('proof.drawHint')}</p>
-        <p className="text-gold-300/90">{t('proof.partnerHint')}</p>
+        <p className="font-medium text-ink-primary">{t('proof.partnerHint')}</p>
       </div>
 
       {/* Per-color Checklist */}
@@ -130,10 +130,10 @@ export function ProofChecklist({
               data-selected={isSelected ? 'true' : 'false'}
               className={`flex items-center justify-between gap-2 rounded-xl border px-2.5 py-2 transition-all ${
                 isValid
-                  ? 'border-emerald-500/45 bg-emerald-500/10'
+                  ? 'border-emerald-200 bg-emerald-50/75'
                   : isSelected
-                    ? 'border-gold-400 bg-obsidian-800/95 shadow-gold-glow'
-                    : 'border-obsidian-700/80 bg-obsidian-900/75 hover:border-gold-400/40'
+                    ? 'border-ink-primary bg-paper-50 ring-1 ring-ink-primary'
+                    : 'border-line-subtle bg-paper-50/75 hover:border-line-strong'
               }`}
             >
               <button
@@ -143,10 +143,8 @@ export function ProofChecklist({
                 className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left disabled:cursor-not-allowed"
               >
                 <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center font-mono text-xs font-extrabold ${
-                    item.isFixed
-                      ? 'rounded-md border border-gold-300'
-                      : 'rounded-full'
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center border border-black/15 font-mono text-xs font-extrabold ${
+                    item.isFixed ? 'rounded-md' : 'rounded-full'
                   }`}
                   style={{
                     backgroundColor: meta.hex,
@@ -158,18 +156,18 @@ export function ProofChecklist({
 
                 <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
                   <span
-                    className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold ${getStatusBadgeClass(item.status)}`}
+                    className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${getStatusBadgeClass(item.status)}`}
                   >
                     {t(getStatusLabelKey(item.status))}
                   </span>
 
                   <span
-                    className={`dp-tabular flex items-center gap-1 font-mono text-xs font-bold ${
-                      isValid ? 'text-emerald-400' : 'text-ink-secondary'
+                    className={`dp-tabular flex items-center gap-1 font-mono text-xs font-semibold ${
+                      isValid ? 'text-emerald-700' : 'text-ink-secondary'
                     }`}
                   >
                     {isValid && (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
                     )}
                     <span>
                       {item.length}/{MIN_PATH_LENGTH}
@@ -183,7 +181,7 @@ export function ProofChecklist({
                 aria-label={`${t('proof.clearColor')} ${item.color}`}
                 disabled={isAiThinking || (item.length === 0 && !item.hasPartner)}
                 onClick={() => handleClearColor(item.color)}
-                className="dp-btn-ghost flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-ink-muted hover:text-crimson-300 disabled:opacity-30"
+                className="dp-btn-quiet flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-ink-muted hover:text-crimson-600 disabled:opacity-30"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -197,17 +195,17 @@ export function ProofChecklist({
         <div
           role="alert"
           data-testid="proof-error-banner"
-          className="flex flex-col gap-1.5 rounded-xl border border-crimson-500/70 bg-crimson-950/90 px-3 py-2.5 text-xs text-crimson-300"
+          className="flex flex-col gap-1.5 rounded-xl border border-crimson-200 bg-crimson-50 px-3 py-2.5 text-xs text-crimson-700"
         >
-          <div className="flex items-center gap-1.5 font-bold text-crimson-300">
-            <AlertOctagon className="h-4 w-4 shrink-0 text-crimson-400" aria-hidden="true" />
+          <div className="flex items-center gap-1.5 font-semibold text-crimson-700">
+            <AlertOctagon className="h-4 w-4 shrink-0 text-crimson-500" aria-hidden="true" />
             <span>{t('proof.errorTitle')}</span>
           </div>
-          <ul className="space-y-1 pl-5 list-disc">
+          <ul className="list-disc space-y-1 pl-5">
             {proofErrors.map((err, idx) => (
               <li key={`${err.code}-${err.color ?? 'all'}-${idx}`}>
                 {err.color && (
-                  <span className="mr-1.5 inline-block rounded bg-obsidian-950/80 px-1.5 py-0.5 font-mono text-[10px] font-bold text-gold-300">
+                  <span className="mr-1.5 inline-block rounded bg-paper-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-ink-primary border border-crimson-200">
                     {err.color}
                   </span>
                 )}
@@ -224,7 +222,7 @@ export function ProofChecklist({
         data-testid="proof-submit-btn"
         disabled={isAiThinking}
         onClick={() => submitCurrentProof()}
-        className="dp-btn-gold inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm tracking-wide"
+        className="dp-btn-primary inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-sm tracking-wide"
       >
         <Send className="h-4 w-4" aria-hidden="true" />
         <span>{t('proof.submit')}</span>
@@ -241,7 +239,7 @@ export function ProofChecklist({
             onSelectPartnerPlacement(null);
             clearAllProof();
           }}
-          className="dp-btn-ghost inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold"
+          className="dp-btn-secondary inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-medium"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{t('proof.clearAll')}</span>
@@ -255,7 +253,7 @@ export function ProofChecklist({
             soundEngine.playUiClick();
             onRequestForfeit();
           }}
-          className="dp-btn-crimson inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold"
+          className="dp-btn-danger-soft inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 text-xs"
         >
           <Flag className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{t('proof.forfeit')}</span>

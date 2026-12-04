@@ -1011,15 +1011,15 @@ export function BoardCanvas({
         : 'text-sm sm:text-base';
 
   return (
-    <div className="flex w-full flex-col items-center gap-2">
-      {/* Outer Board Surface */}
+    <div className="flex w-full flex-col items-center gap-2.5">
+      {/* Matte Graphite Centerpiece Board Floating on Warm Gallery Paper */}
       <div
-        className={`dp-board-surface dp-board-frame relative mx-auto rounded-2xl p-2 sm:p-2.5 transition-all ${
+        className={`dp-board-surface dp-board-frame relative mx-auto rounded-2xl bg-board-frame p-2.5 sm:p-3 transition-all ${
           isProvePhase
-            ? 'border-2 border-crimson-500/65 bg-obsidian-900/95 shadow-crimson-glow'
+            ? 'ring-2 ring-crimson-500 shadow-[var(--shadow-board)]'
             : scratchpadEnabled
-              ? 'border-2 border-dashed border-neon-cyan/70 bg-obsidian-900/95 shadow-neon-glow'
-              : 'border border-gold-400/35 bg-obsidian-900/95 shadow-panel'
+              ? 'ring-2 ring-cobalt-600 shadow-[var(--shadow-board)]'
+              : 'shadow-[var(--shadow-board)]'
         }`}
       >
         <div
@@ -1032,7 +1032,7 @@ export function BoardCanvas({
           onTouchMove={handleBoardTouchMove}
           onTouchEnd={handleBoardTouchEnd}
           onTouchCancel={handleBoardTouchEnd}
-          className="dp-board-surface relative grid w-full scroll-mt-20 overflow-hidden rounded-xl border border-obsidian-700/90 bg-obsidian-950"
+          className="dp-board-surface relative grid w-full scroll-mt-20 overflow-hidden rounded-xl border border-board-line bg-board-bg"
           style={{
             aspectRatio: `${board.width} / ${board.height}`,
             gridTemplateColumns: `repeat(${board.width}, minmax(0, 1fr))`,
@@ -1109,10 +1109,10 @@ export function BoardCanvas({
                   onClick={(e) => handleCellClick(e, r, c)}
                   className={`dp-board-cell relative flex items-center justify-center border p-[2px] transition-colors ${
                     isWall
-                      ? 'dp-wall-cell cursor-default border-obsidian-800/80'
+                      ? 'dp-wall-cell cursor-default border-[#1c1f26]'
                       : isInteractive
-                        ? 'cursor-pointer border-obsidian-600/80 bg-obsidian-900/95 hover:bg-obsidian-800/90'
-                        : 'cursor-default border-obsidian-600/80 bg-obsidian-900/95'
+                        ? 'cursor-pointer border-board-line bg-board-cell hover:bg-board-cell-hover'
+                        : 'cursor-default border-board-line bg-board-cell'
                   }`}
                   style={
                     !isWall && pathMeta && !displayPieceColor
@@ -1126,11 +1126,11 @@ export function BoardCanvas({
                       aria-hidden="true"
                       className={`pointer-events-none relative z-20 flex h-[84%] w-[84%] items-center justify-center font-mono font-extrabold leading-none ${pieceFontClass} ${
                         isFixed
-                          ? 'rounded-md border-2 border-gold-300 shadow-md'
+                          ? 'rounded-md border-2 border-[#E5C67A] shadow-md'
                           : isStaged
-                            ? 'rounded-full border-2 border-dashed border-gold-200 opacity-95'
+                            ? 'rounded-full border-2 border-dashed border-white opacity-95'
                             : 'rounded-full border-2 border-white/45 shadow-sm'
-                      } ${isActiveColorPiece ? 'ring-2 ring-gold-300 ring-offset-1 ring-offset-obsidian-950' : ''}`}
+                      } ${isActiveColorPiece ? 'ring-2 ring-white ring-offset-1 ring-offset-board-bg' : ''}`}
                       style={{
                         backgroundColor: pieceMeta.hex,
                         color: pieceMeta.textHex,
@@ -1142,7 +1142,7 @@ export function BoardCanvas({
                       <span>{pieceMeta.color}</span>
                       {isFixed && (
                         <Lock
-                          className="pointer-events-none absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full bg-obsidian-950 p-[1px] text-gold-300"
+                          className="pointer-events-none absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full bg-board-bg p-[1px] text-[#E5C67A]"
                           aria-hidden="true"
                         />
                       )}
@@ -1153,7 +1153,7 @@ export function BoardCanvas({
                   {isErrorCell && (
                     <span
                       aria-hidden="true"
-                      className="dp-animate-pulse-crimson pointer-events-none absolute inset-0.5 z-30 rounded-md border-2 border-crimson-400"
+                      className="dp-animate-pulse-crimson pointer-events-none absolute inset-0.5 z-30 rounded-md border-2 border-[#FF5252]"
                     />
                   )}
                 </button>
@@ -1250,8 +1250,8 @@ export function BoardCanvas({
               aria-hidden="true"
               className={`dp-tabular pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-full rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold shadow-md ${
                 activeTipBadge.isEnough
-                  ? 'border-emerald-400 bg-obsidian-950/95 text-emerald-400'
-                  : 'border-amber-400 bg-obsidian-950/95 text-amber-400'
+                  ? 'border-[#34d399] bg-[#111216]/95 text-[#34d399]'
+                  : 'border-[#fbbf24] bg-[#111216]/95 text-[#fbbf24]'
               }`}
               style={{
                 left: `${Math.min(92, Math.max(8, activeTipBadge.leftPct))}%`,
@@ -1267,14 +1267,14 @@ export function BoardCanvas({
 
       {/* Mode Ribbon below board so toggling Scratchpad or Partner Placement never shifts board-grid vertically */}
       {isPlacePhase && scratchpadEnabled && (
-        <div className="inline-flex items-center gap-2 rounded-full border border-neon-cyan/50 bg-neon-cyan/10 px-3 py-1 font-mono text-xs font-semibold text-neon-cyan">
-          <span className="h-2 w-2 rounded-full bg-neon-cyan shadow-neon-glow" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-cobalt-200 bg-cobalt-50 px-3 py-1 font-mono text-xs font-semibold text-cobalt-700">
+          <span className="h-2 w-2 rounded-full bg-cobalt-600" />
           <span>{t('place.scratchpadActive')}</span>
         </div>
       )}
 
       {isProvePhase && partnerPlacementColor && (
-        <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/60 bg-gold-400/15 px-3 py-1 font-mono text-xs font-semibold text-gold-200">
+        <div className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-paper-50 px-3 py-1 font-mono text-xs font-semibold text-ink-primary">
           <span>
             {partnerPlacementColor}: {t('proof.partnerHint')}
           </span>

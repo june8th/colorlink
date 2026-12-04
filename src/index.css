@@ -1,65 +1,64 @@
 @import "tailwindcss";
 
 @theme {
-  /* Obsidian / Dark Slate Surfaces */
-  --color-obsidian-950: #070a11;
-  --color-obsidian-900: #0c111d;
-  --color-obsidian-850: #111827;
-  --color-obsidian-800: #161f33;
-  --color-obsidian-700: #222f4a;
-  --color-obsidian-600: #334569;
-  --color-wall-cell: #05070c;
+  /* Warm Gallery Paper Surfaces */
+  --color-paper-50: #ffffff;
+  --color-paper-100: #faf8f4;
+  --color-paper-200: #f4f1ea;
+  --color-paper-300: #eae5da;
+  --color-paper-400: #dcd6c9;
 
-  /* Devil's Plan Brushed Gold */
-  --color-gold-100: #fbf3d5;
-  --color-gold-200: #f5e1a4;
-  --color-gold-300: #e9c76b;
-  --color-gold-400: #d4af37;
-  --color-gold-500: #b88f22;
-  --color-gold-600: #8c6a14;
+  /* Architectural Hairlines */
+  --color-line-subtle: #e4dfd5;
+  --color-line-strong: #cfc8ba;
 
-  /* Crimson Alert ("불가능 선언!" / Danger / Low Timer) */
-  --color-crimson-300: #fca5a5;
-  --color-crimson-400: #f87171;
-  --color-crimson-500: #ef4444;
-  --color-crimson-600: #dc2626;
-  --color-crimson-950: #2a0a0f;
+  /* Matte Graphite Playing Board (Centerpiece Dark Slab) */
+  --color-board-frame: #16171b;
+  --color-board-bg: #111216;
+  --color-board-cell: #1c1e24;
+  --color-board-cell-hover: #252832;
+  --color-board-line: #303440;
+  --color-wall-cell: #0d0e11;
 
-  /* Proof Validation & Status Accents */
-  --color-emerald-400: #34d399;
-  --color-emerald-500: #10b981;
-  --color-amber-400: #fbbf24;
+  /* Editorial Ink Hierarchy */
+  --color-ink-primary: #171614;
+  --color-ink-secondary: #5c574f;
+  --color-ink-muted: #8a8478;
 
-  /* Neon Link Accents */
-  --color-neon-cyan: #22d3ee;
-  --color-neon-violet: #a855f7;
-  --color-neon-magenta: #f43f5e;
-  --color-neon-lime: #84cc16;
+  /* Restrained Editorial Status Accents */
+  --color-crimson-50: #fdf2f1;
+  --color-crimson-200: #e9bab5;
+  --color-crimson-500: #c62828;
+  --color-crimson-600: #a82020;
+  --color-crimson-700: #8e1c1c;
 
-  /* Typography Ink Hierarchy */
-  --color-ink-primary: #f3f5f9;
-  --color-ink-secondary: #a8b3cf;
-  --color-ink-muted: #6c7a99;
+  --color-emerald-50: #eefaf4;
+  --color-emerald-200: #a8dfc6;
+  --color-emerald-600: #0f7a4c;
+  --color-emerald-700: #0b613c;
 
-  /* Offline-Safe Font Stacks */
+  --color-amber-50: #fef8ec;
+  --color-amber-200: #ebd09e;
+  --color-amber-700: #9a5b08;
+
+  --color-cobalt-50: #eff6fd;
+  --color-cobalt-200: #b9d4f2;
+  --color-cobalt-600: #1d5fa7;
+  --color-cobalt-700: #164b86;
+
+  /* Offline-Safe Clean Editorial Typography */
   --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: "Cinzel", "Noto Serif CJK KR", "Noto Serif KR", Georgia, ui-serif, serif;
+  --font-display: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", "Noto Sans Mono CJK KR", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Atmospheric Glows & Elevation */
-  --shadow-gold-glow: 0 0 24px -4px rgba(212, 175, 55, 0.35);
-  --shadow-crimson-glow: 0 0 28px -4px rgba(239, 68, 68, 0.45);
-  --shadow-neon-glow: 0 0 20px -2px rgba(34, 211, 238, 0.35);
-  --shadow-panel: 0 18px 40px -16px rgba(0, 0, 0, 0.75);
+  /* Soft Physical Elevation Shadows (No artificial neon glows) */
+  --shadow-panel: 0 1px 2px rgba(23, 22, 20, 0.04), 0 8px 24px -16px rgba(23, 22, 20, 0.14);
+  --shadow-modal: 0 24px 60px -16px rgba(23, 22, 20, 0.32), 0 2px 8px rgba(23, 22, 20, 0.08);
+  --shadow-board: 0 24px 48px -16px rgba(20, 18, 15, 0.32), 0 2px 6px rgba(20, 18, 15, 0.12);
 }
 
 :root {
-  color-scheme: dark;
-  --surface-glass: rgba(17, 24, 39, 0.8);
-  --surface-glass-strong: rgba(11, 16, 28, 0.94);
-  --border-gold-subtle: rgba(212, 175, 55, 0.22);
-  --border-gold-active: rgba(233, 199, 107, 0.72);
-  --board-grid-line: rgba(148, 163, 184, 0.16);
+  color-scheme: light;
 }
 
 @layer base {
@@ -76,119 +75,140 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-obsidian-950);
+    background-color: var(--color-paper-200);
     background-image:
-      radial-gradient(circle at 16% 10%, rgba(212, 175, 55, 0.09), transparent 40%),
-      radial-gradient(circle at 84% 88%, rgba(34, 211, 238, 0.07), transparent 44%),
-      radial-gradient(circle at 50% 45%, rgba(239, 68, 68, 0.03), transparent 55%),
-      linear-gradient(180deg, #090d16 0%, #070a11 100%);
+      radial-gradient(rgba(28, 25, 20, 0.032) 1px, transparent 0),
+      linear-gradient(180deg, #f6f4ee 0%, #efece4 100%);
+    background-size: 16px 16px, 100% 100%;
     background-attachment: fixed;
     color: var(--color-ink-primary);
     overflow-x: clip;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold-400);
+    outline: 2px solid var(--color-ink-primary);
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  /* Glassmorphic Devil's Plan panel surfaces */
-  .dp-glass-panel {
-    background-color: var(--surface-glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border-gold-subtle);
-    box-shadow:
-      inset 0 1px 0 rgba(251, 243, 213, 0.06),
-      var(--shadow-panel);
+  /* Tactile Warm Paper Panel */
+  .dp-paper-panel {
+    background-color: var(--color-paper-100);
+    border: 1px solid var(--color-line-subtle);
+    box-shadow: var(--shadow-panel);
   }
 
-  .dp-glass-panel-elevated {
-    background-color: var(--surface-glass-strong);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(212, 175, 55, 0.38);
-    box-shadow:
-      inset 0 1px 0 rgba(251, 243, 213, 0.1),
-      0 26px 64px -14px rgba(0, 0, 0, 0.88);
+  .dp-paper-modal {
+    background-color: var(--color-paper-100);
+    border: 1px solid var(--color-line-strong);
+    box-shadow: var(--shadow-modal);
   }
 
-  .dp-gold-divider {
+  .dp-hairline {
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(212, 175, 55, 0.48) 50%,
-      transparent 100%
-    );
+    background-color: var(--color-line-subtle);
   }
 
-  /* Primary Gold CTA */
-  .dp-btn-gold {
-    background: linear-gradient(135deg, #f5e1a4 0%, #d4af37 52%, #b88f22 100%);
-    color: #0b0f19;
-    font-weight: 700;
-    border: 1px solid rgba(251, 243, 213, 0.5);
-    box-shadow: var(--shadow-gold-glow);
-    transition: transform 120ms ease, filter 150ms ease, box-shadow 150ms ease;
+  /* Primary Solid Matte Ink CTA */
+  .dp-btn-primary {
+    background-color: #181715;
+    color: #faf8f4;
+    font-weight: 600;
+    border: 1px solid #181715;
+    transition: background-color 140ms ease, transform 110ms ease, opacity 140ms ease;
   }
 
-  .dp-btn-gold:hover:not(:disabled) {
-    filter: brightness(1.07);
-    box-shadow: 0 0 32px -2px rgba(212, 175, 55, 0.55);
+  .dp-btn-primary:hover:not(:disabled) {
+    background-color: #2d2b27;
   }
 
-  .dp-btn-gold:active:not(:disabled) {
+  .dp-btn-primary:active:not(:disabled) {
     transform: translateY(1px);
   }
 
-  .dp-btn-gold:disabled {
-    opacity: 0.42;
+  .dp-btn-primary:disabled {
+    opacity: 0.35;
     cursor: not-allowed;
-    box-shadow: none;
   }
 
-  /* Crimson Alert CTA ("불가능 선언!" / Forfeit) */
-  .dp-btn-crimson {
-    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
-    color: #fff5f5;
-    font-weight: 700;
-    border: 1px solid rgba(248, 113, 113, 0.55);
-    box-shadow: var(--shadow-crimson-glow);
-    transition: transform 120ms ease, filter 150ms ease, box-shadow 150ms ease;
+  /* Editorial Crimson Alert CTA ("불가능 선언!" / Forfeit) */
+  .dp-btn-danger-soft {
+    background-color: var(--color-crimson-50);
+    color: var(--color-crimson-600);
+    font-weight: 600;
+    border: 1px solid var(--color-crimson-200);
+    transition: background-color 140ms ease, border-color 140ms ease, transform 110ms ease;
   }
 
-  .dp-btn-crimson:hover:not(:disabled) {
-    filter: brightness(1.1);
+  .dp-btn-danger-soft:hover:not(:disabled) {
+    background-color: #fbe4e2;
+    border-color: #d9958e;
   }
 
-  .dp-btn-crimson:active:not(:disabled) {
+  .dp-btn-danger-soft:active:not(:disabled) {
     transform: translateY(1px);
   }
 
-  .dp-btn-crimson:disabled {
+  .dp-btn-danger-soft:disabled {
     opacity: 0.4;
     cursor: not-allowed;
-    box-shadow: none;
   }
 
-  /* Subtle Secondary Button */
-  .dp-btn-ghost {
-    background-color: rgba(22, 31, 51, 0.74);
+  .dp-btn-danger-solid {
+    background-color: var(--color-crimson-500);
+    color: #ffffff;
+    font-weight: 600;
+    border: 1px solid var(--color-crimson-600);
+    transition: background-color 140ms ease, transform 110ms ease;
+  }
+
+  .dp-btn-danger-solid:hover:not(:disabled) {
+    background-color: var(--color-crimson-600);
+  }
+
+  .dp-btn-danger-solid:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .dp-btn-danger-solid:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Secondary Crisp Paper Button */
+  .dp-btn-secondary {
+    background-color: var(--color-paper-50);
     color: var(--color-ink-primary);
-    border: 1px solid rgba(212, 175, 55, 0.24);
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    border: 1px solid var(--color-line-strong);
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
   }
 
-  .dp-btn-ghost:hover:not(:disabled) {
-    background-color: rgba(34, 47, 74, 0.9);
-    border-color: rgba(233, 199, 107, 0.58);
+  .dp-btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-paper-200);
+    border-color: #b4ac9d;
   }
 
-  .dp-btn-ghost:disabled {
-    opacity: 0.42;
+  .dp-btn-secondary:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+
+  /* Quiet Text/Icon Ghost Control */
+  .dp-btn-quiet {
+    background-color: transparent;
+    color: var(--color-ink-secondary);
+    border: 1px solid transparent;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .dp-btn-quiet:hover:not(:disabled) {
+    background-color: var(--color-paper-300);
+    color: var(--color-ink-primary);
+  }
+
+  .dp-btn-quiet:disabled {
+    opacity: 0.38;
     cursor: not-allowed;
   }
 
@@ -208,17 +228,17 @@
     scroll-margin-top: 4.5rem;
   }
 
-  /* Impassable wall ('#') cell recessed bevel texture */
+  /* Impassable wall ('#') cell recessed bevel texture on matte graphite board */
   .dp-wall-cell {
     background-color: var(--color-wall-cell);
     background-image: repeating-linear-gradient(
       -45deg,
-      rgba(148, 163, 184, 0.1) 0px,
-      rgba(148, 163, 184, 0.1) 2px,
+      rgba(255, 255, 255, 0.095) 0px,
+      rgba(255, 255, 255, 0.095) 2px,
       transparent 2px,
       transparent 7px
     );
-    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
   }
 
   /* Responsive Primary Board Sizing */
@@ -238,10 +258,10 @@
     }
   }
 
-  /* Subtle dark scrollbars for log/modal panels */
+  /* Clean light scrollbars */
   .dp-scroll {
     scrollbar-width: thin;
-    scrollbar-color: rgba(212, 175, 55, 0.35) rgba(7, 10, 17, 0.5);
+    scrollbar-color: #c8c1b4 transparent;
   }
 
   .dp-scroll::-webkit-scrollbar {
@@ -250,22 +270,21 @@
   }
 
   .dp-scroll::-webkit-scrollbar-track {
-    background: rgba(7, 10, 17, 0.45);
-    border-radius: 9999px;
+    background: transparent;
   }
 
   .dp-scroll::-webkit-scrollbar-thumb {
-    background: rgba(212, 175, 55, 0.35);
+    background: #c8c1b4;
     border-radius: 9999px;
   }
 
   .dp-scroll::-webkit-scrollbar-thumb:hover {
-    background: rgba(233, 199, 107, 0.58);
+    background: #9f9788;
   }
 
-  /* Custom Gold Range Slider for Replay */
+  /* Editorial Ink Range Slider for Replay */
   .dp-range {
-    accent-color: var(--color-gold-400);
+    accent-color: #181715;
   }
 
   /* Tabular numbers for countdown timers & N/6 cell counters */
@@ -273,36 +292,26 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Neon SVG Path Glow Filter */
+  /* Neon SVG Path Glow Filter (used strictly on the matte dark board surface) */
   .dp-neon-path-glow {
     filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.42));
-  }
-}
-
-@keyframes dp-pulse-gold {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(212, 175, 55, 0);
   }
 }
 
 @keyframes dp-pulse-crimson {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.52);
+    box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    box-shadow: 0 0 0 6px rgba(198, 40, 40, 0);
   }
 }
 
 @keyframes dp-fade-in {
   from {
     opacity: 0;
-    transform: translateY(4px) scale(0.99);
+    transform: translateY(4px) scale(0.992);
   }
   to {
     opacity: 1;
@@ -310,12 +319,8 @@
   }
 }
 
-.dp-animate-pulse-gold {
-  animation: dp-pulse-gold 2s ease-in-out infinite;
-}
-
 .dp-animate-pulse-crimson {
-  animation: dp-pulse-crimson 1.5s ease-in-out infinite;
+  animation: dp-pulse-crimson 1.6s ease-in-out infinite;
 }
 
 .dp-animate-fade-in {
@@ -323,7 +328,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dp-animate-pulse-gold,
   .dp-animate-pulse-crimson,
   .dp-animate-fade-in,
   .animate-spin {
