@@ -129,18 +129,18 @@ export function BoardMiniPreview({
                 className={`relative flex items-center justify-center rounded-[2px] ${
                   isWall
                     ? 'dp-wall-cell border border-transparent'
-                    : 'border border-obsidian-700/60 bg-obsidian-900/90'
+                    : 'border border-obsidian-600/75 bg-obsidian-900/95'
                 } ${isHighlighted ? 'ring-2 ring-gold-300' : ''}`}
               >
                 {meta && (
                   <span
                     className={`pointer-events-none flex h-[84%] w-[84%] items-center justify-center font-mono font-bold leading-none ${fontSizeClass} ${
-                      isFixed ? 'rounded-sm border border-gold-300/80' : 'rounded-full'
-                    } ${isGhost ? 'border border-dashed border-gold-200 opacity-90' : ''}`}
+                      isFixed ? 'rounded-sm border border-gold-300/90' : 'rounded-full border border-white/35'
+                    } ${isGhost ? 'border border-dashed border-gold-200 opacity-95' : ''}`}
                     style={{
                       backgroundColor: meta.hex,
                       color: meta.textHex,
-                      boxShadow: isThumbnail ? undefined : `0 0 8px ${meta.glowHex}55`,
+                      boxShadow: isThumbnail ? `0 0 4px ${meta.glowHex}66` : `0 0 12px ${meta.glowHex}88`,
                     }}
                   >
                     {!isThumbnail || isFixed ? meta.color : ''}
@@ -168,19 +168,28 @@ export function BoardMiniPreview({
                   points={points}
                   fill="none"
                   stroke={meta.glowHex}
-                  strokeWidth={28}
+                  strokeWidth={32}
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  opacity={0.45}
+                  opacity={0.58}
                 />
                 <polyline
                   points={points}
                   fill="none"
                   stroke={meta.hex}
-                  strokeWidth={14}
+                  strokeWidth={16}
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  opacity={0.95}
+                  opacity={0.98}
+                />
+                <polyline
+                  points={points}
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth={4}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  opacity={0.4}
                 />
               </g>
             );

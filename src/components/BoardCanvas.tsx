@@ -1107,16 +1107,16 @@ export function BoardCanvas({
                   tabIndex={isWall ? -1 : 0}
                   onPointerDown={(e) => handleCellPointerDown(e, r, c)}
                   onClick={(e) => handleCellClick(e, r, c)}
-                  className={`dp-board-cell relative flex items-center justify-center border border-obsidian-700/45 p-[2px] transition-colors ${
+                  className={`dp-board-cell relative flex items-center justify-center border p-[2px] transition-colors ${
                     isWall
-                      ? 'dp-wall-cell cursor-default border-obsidian-950/90'
+                      ? 'dp-wall-cell cursor-default border-obsidian-800/80'
                       : isInteractive
-                        ? 'cursor-pointer bg-obsidian-950/85 hover:bg-obsidian-800/70'
-                        : 'cursor-default bg-obsidian-950/85'
+                        ? 'cursor-pointer border-obsidian-600/80 bg-obsidian-900/95 hover:bg-obsidian-800/90'
+                        : 'cursor-default border-obsidian-600/80 bg-obsidian-900/95'
                   }`}
                   style={
                     !isWall && pathMeta && !displayPieceColor
-                      ? { backgroundColor: `${pathMeta.hex}24` }
+                      ? { backgroundColor: `${pathMeta.hex}38` }
                       : undefined
                   }
                 >
@@ -1128,15 +1128,15 @@ export function BoardCanvas({
                         isFixed
                           ? 'rounded-md border-2 border-gold-300 shadow-md'
                           : isStaged
-                            ? 'rounded-full border-2 border-dashed border-gold-200 opacity-90'
-                            : 'rounded-full border border-white/25 shadow-sm'
+                            ? 'rounded-full border-2 border-dashed border-gold-200 opacity-95'
+                            : 'rounded-full border-2 border-white/45 shadow-sm'
                       } ${isActiveColorPiece ? 'ring-2 ring-gold-300 ring-offset-1 ring-offset-obsidian-950' : ''}`}
                       style={{
                         backgroundColor: pieceMeta.hex,
                         color: pieceMeta.textHex,
                         boxShadow: isStaged
-                          ? `0 0 12px ${pieceMeta.glowHex}90`
-                          : `0 0 10px ${pieceMeta.glowHex}44`,
+                          ? `0 0 18px ${pieceMeta.glowHex}cc, inset 0 1px 1px rgba(255,255,255,0.45)`
+                          : `0 0 14px ${pieceMeta.glowHex}88, inset 0 1px 1px rgba(255,255,255,0.4)`,
                       }}
                     >
                       <span>{pieceMeta.color}</span>
@@ -1173,23 +1173,23 @@ export function BoardCanvas({
                 const meta = getPieceColorMeta(color);
                 const points = buildPolylinePoints(path);
                 return (
-                  <g key={`scratch-${color}`}>
+                  <g key={`scratch-${color}`} className="dp-neon-path-glow">
                     <polyline
                       points={points}
                       fill="none"
                       stroke={meta.glowHex}
-                      strokeWidth={18}
+                      strokeWidth={20}
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      strokeDasharray="16 14"
-                      opacity={0.78}
+                      strokeDasharray="18 14"
+                      opacity={0.92}
                     />
                     <circle
                       cx={path[path.length - 1].c * 100 + 50}
                       cy={path[path.length - 1].r * 100 + 50}
-                      r={14}
+                      r={15}
                       fill={meta.glowHex}
-                      opacity={0.75}
+                      opacity={0.92}
                     />
                   </g>
                 );
@@ -1197,7 +1197,7 @@ export function BoardCanvas({
             </svg>
           )}
 
-          {/* Layer 2: Proof Mode Glowing Dual-Stroke Neon SVG Tubes (pointer-events-none) */}
+          {/* Layer 2: Proof Mode Glowing Neon SVG Tubes (pointer-events-none) */}
           {proofPathEntries.length > 0 && (
             <svg
               aria-hidden="true"
@@ -1215,19 +1215,28 @@ export function BoardCanvas({
                       points={points}
                       fill="none"
                       stroke={meta.glowHex}
-                      strokeWidth={isActive ? 34 : 26}
+                      strokeWidth={isActive ? 38 : 30}
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      opacity={isActive ? 0.55 : 0.38}
+                      opacity={isActive ? 0.68 : 0.48}
                     />
                     <polyline
                       points={points}
                       fill="none"
                       stroke={meta.hex}
-                      strokeWidth={isActive ? 16 : 13}
+                      strokeWidth={isActive ? 18 : 15}
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      opacity={0.96}
+                      opacity={0.98}
+                    />
+                    <polyline
+                      points={points}
+                      fill="none"
+                      stroke="#FFFFFF"
+                      strokeWidth={isActive ? 5 : 4}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      opacity={isActive ? 0.5 : 0.32}
                     />
                   </g>
                 );

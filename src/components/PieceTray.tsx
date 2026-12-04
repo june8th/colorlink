@@ -111,11 +111,13 @@ export function PieceTray({ onRequestImpossible }: PieceTrayProps) {
               }`}
             >
               <span
-                className="flex h-7 w-7 items-center justify-center rounded-full font-mono text-xs font-extrabold shadow-sm"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-white/40 font-mono text-xs font-extrabold shadow-sm"
                 style={{
                   backgroundColor: meta.hex,
                   color: meta.textHex,
-                  boxShadow: isSelected ? `0 0 12px ${meta.glowHex}` : undefined,
+                  boxShadow: isSelected
+                    ? `0 0 16px ${meta.glowHex}dd, inset 0 1px 1px rgba(255,255,255,0.45)`
+                    : `0 0 10px ${meta.glowHex}55, inset 0 1px 1px rgba(255,255,255,0.35)`,
                 }}
               >
                 {color}
